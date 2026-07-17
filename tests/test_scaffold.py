@@ -3,6 +3,7 @@ from moodboard.cli import main
 
 ALL_KEYS = [
     "ANTHROPIC_API_KEY",
+    "GEMINI_API_KEY",
     "YOUTUBE_API_KEY",
     "APIFY_TOKEN",
     "NOTION_TOKEN",
@@ -11,7 +12,7 @@ ALL_KEYS = [
 ]
 
 
-def test_env_keys_cover_all_six():
+def test_env_keys_cover_all_keys():
     assert [name for name, _, _ in config.ENV_KEYS] == ALL_KEYS
 
 

@@ -23,7 +23,12 @@ ENV_KEYS: list[tuple[str, bool, str]] = [
     (
         "ANTHROPIC_API_KEY",
         True,
-        "platform.claude.com console -> Settings -> API keys -> Create key",
+        "platform.claude.com console -> Settings -> API keys (paid; or set GEMINI_API_KEY instead — free)",
+    ),
+    (
+        "GEMINI_API_KEY",
+        False,
+        "free — aistudio.google.com -> Get API key; works as an alternative to ANTHROPIC_API_KEY for every LLM step",
     ),
     (
         "YOUTUBE_API_KEY",
@@ -76,6 +81,26 @@ HAIKU_MODEL = "claude-haiku-4-5-20251001"  # annotation batches (cheaper, high v
 # "web_search_20260209" (the current variant for claude-sonnet-4-6, verified
 # 2026-07-18) and record the deviation in PROGRESS.md.
 WEB_SEARCH_TOOL = {"type": "web_search_20250305", "name": "web_search"}
+
+# Gemini fallback (deviation, user-approved 2026-07-18 — see PROGRESS.md):
+# used for every LLM step when ANTHROPIC_API_KEY is absent but GEMINI_API_KEY
+# is set. Defaults are stable free-tier model IDs; override via env (e.g.
+# GEMINI_STRONG_MODEL=gemini-3-flash-preview) without touching code.
+GEMINI_STRONG_MODEL = os.environ.get("GEMINI_STRONG_MODEL", "gemini-2.5-flash")
+GEMINI_FAST_MODEL = os.environ.get("GEMINI_FAST_MODEL", "gemini-2.5-flash-lite")
+GEMINI_EQUIVALENTS = {
+    SONNET_MODEL: GEMINI_STRONG_MODEL,  # expansion, ranking, synthesis, awards, anti-patterns
+    HAIKU_MODEL: GEMINI_FAST_MODEL,  # annotation batches
+}
+
+
+def llm_provider() -> str | None:
+    """Which LLM backend is usable right now: 'anthropic', 'gemini', or None."""
+    if env("ANTHROPIC_API_KEY"):
+        return "anthropic"
+    if env("GEMINI_API_KEY"):
+        return "gemini"
+    return None
 
 # --- limits and guardrails --------------------------------------------------
 SOURCE_CAPS = {

@@ -22,6 +22,14 @@ def cmd_validate_env(args: argparse.Namespace) -> int:
             else:
                 tag = "MISSING" if required else "MISSING (optional)"
                 print(f"{name:<22} {tag} — {hint}")
+        provider = config.llm_provider()
+        if provider:
+            print(f"\nLLM provider: {provider}")
+        else:
+            print(
+                "\nLLM provider: NONE — set ANTHROPIC_API_KEY or GEMINI_API_KEY "
+                "(Gemini has a free tier)"
+            )
     except Exception as exc:  # pragma: no cover - belt and braces per spec
         print(f"validate-env hit an internal error ({exc}); fix moodboard/config.py")
     return 0
@@ -31,8 +39,11 @@ def cmd_expand(args: argparse.Namespace) -> int:
     from moodboard import expand as expand_mod
     from moodboard.llm import LLMJsonError
 
-    if config.env("ANTHROPIC_API_KEY") is None:
-        print("ANTHROPIC_API_KEY is missing — run `moodboard validate-env` for instructions")
+    if config.llm_provider() is None:
+        print(
+            "no LLM key found — set ANTHROPIC_API_KEY or GEMINI_API_KEY in .env "
+            "(run `moodboard validate-env` for instructions)"
+        )
         return 1
     brief = expand_mod.load_brief(args.brief)
     run_dir = config.new_run_dir()

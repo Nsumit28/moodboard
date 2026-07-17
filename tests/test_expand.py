@@ -18,7 +18,7 @@ def fake_llm(monkeypatch, responses):
     """Replace the network call with canned responses; returns the prompt log."""
     prompts = []
 
-    def _fake(*, model, prompt, tools=None, max_tokens=8000, system=None):
+    def _fake(*, model, prompt, web_search=False, max_tokens=8000, system=None):
         prompts.append(prompt)
         return responses[min(len(prompts) - 1, len(responses) - 1)]
 

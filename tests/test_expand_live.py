@@ -1,4 +1,4 @@
-"""Phase 1 live test — runs only when ANTHROPIC_API_KEY is set."""
+"""Phase 1 live test — runs when an LLM key (Anthropic or Gemini) is set."""
 
 import os
 from pathlib import Path
@@ -8,8 +8,8 @@ import pytest
 from moodboard.expand import expand, load_brief
 
 pytestmark = pytest.mark.skipif(
-    not os.environ.get("ANTHROPIC_API_KEY"),
-    reason="live test pending credential: ANTHROPIC_API_KEY not set",
+    not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("GEMINI_API_KEY")),
+    reason="live test pending credential: no ANTHROPIC_API_KEY or GEMINI_API_KEY",
 )
 
 REPO_ROOT = Path(__file__).parent.parent
