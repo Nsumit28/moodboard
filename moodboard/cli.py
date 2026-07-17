@@ -1,0 +1,80 @@
+"""argparse entry points for the moodboard CLI."""
+
+from __future__ import annotations
+
+import argparse
+import logging
+
+from moodboard import config
+
+log = logging.getLogger("moodboard.cli")
+
+SOURCES = ["youtube", "instagram", "tiktok", "meta_ads", "awards"]
+
+
+def cmd_validate_env(args: argparse.Namespace) -> int:
+    # Must exit 0 always, never traceback — this is the first thing a user
+    # runs and it has to work with nothing configured.
+    try:
+        for name, required, hint in config.ENV_KEYS:
+            if config.env(name):
+                print(f"{name:<22} FOUND")
+            else:
+                tag = "MISSING" if required else "MISSING (optional)"
+                print(f"{name:<22} {tag} — {hint}")
+    except Exception as exc:  # pragma: no cover - belt and braces per spec
+        print(f"validate-env hit an internal error ({exc}); fix moodboard/config.py")
+    return 0
+
+
+def cmd_expand(args: argparse.Namespace) -> int:
+    print("expand is not built yet (phase 1)")
+    return 2
+
+
+def cmd_fetch(args: argparse.Namespace) -> int:
+    print("fetch is not built yet (phase 2)")
+    return 2
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    print("run is not built yet (phase 8)")
+    return 2
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="moodboard",
+        description="Campaign brief (YAML) -> ranked, annotated Notion mood board.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_validate = sub.add_parser(
+        "validate-env", help="report FOUND/MISSING for every required env key"
+    )
+    p_validate.set_defaults(func=cmd_validate_env)
+
+    p_expand = sub.add_parser("expand", help="turn a brief into a QueryPlan")
+    p_expand.add_argument("--brief", required=True, help="path to a brief YAML")
+    p_expand.set_defaults(func=cmd_expand)
+
+    p_fetch = sub.add_parser("fetch", help="fetch references from one source")
+    p_fetch.add_argument("--brief", required=True, help="path to a brief YAML")
+    p_fetch.add_argument("--source", required=True, choices=SOURCES)
+    p_fetch.add_argument("--limit", type=int, default=None)
+    p_fetch.set_defaults(func=cmd_fetch)
+
+    p_run = sub.add_parser("run", help="full pipeline: expand -> fetch -> notion")
+    p_run.add_argument("--brief", required=True, help="path to a brief YAML")
+    p_run.add_argument("--dry-run", action="store_true")
+    p_run.add_argument("--from-cache", metavar="RUN_ID", default=None)
+    p_run.add_argument("--force", action="store_true", help="override the Apify cost guardrail")
+    p_run.set_defaults(func=cmd_run)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    config.setup_logging()
+    args = build_parser().parse_args(argv)
+    return args.func(args)

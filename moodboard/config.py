@@ -1,0 +1,126 @@
+"""Env loading, limits, model IDs, actor IDs, and logging setup."""
+
+from __future__ import annotations
+
+import logging
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RUNS_DIR = REPO_ROOT / "runs"
+
+# Load .env from the repo root first, then whatever the cwd offers.
+load_dotenv(REPO_ROOT / ".env")
+load_dotenv()
+
+# --- env keys ---------------------------------------------------------------
+# (name, required, one-line acquisition instruction)
+ENV_KEYS: list[tuple[str, bool, str]] = [
+    (
+        "ANTHROPIC_API_KEY",
+        True,
+        "platform.claude.com console -> Settings -> API keys -> Create key",
+    ),
+    (
+        "YOUTUBE_API_KEY",
+        True,
+        "Google Cloud console -> enable 'YouTube Data API v3' -> Credentials -> Create API key (free)",
+    ),
+    (
+        "APIFY_TOKEN",
+        True,
+        "apify.com console -> Settings -> API & Integrations -> Personal API token (pay per use)",
+    ),
+    (
+        "NOTION_TOKEN",
+        True,
+        "notion.so/my-integrations -> New integration (internal) -> copy the secret",
+    ),
+    (
+        "NOTION_PARENT_PAGE_ID",
+        True,
+        "create a TEST Notion page, share it with the integration (page menu -> Connections), copy the 32-char id from the page URL",
+    ),
+    (
+        "NOTION_DATABASE_ID",
+        False,
+        "optional — leave unset and moodboard will create a database under the parent page and print its id",
+    ),
+]
+
+
+def env(name: str) -> str | None:
+    """Return the env value, treating empty strings as missing."""
+    value = os.environ.get(name)
+    return value if value else None
+
+
+def missing_keys(required_only: bool = True) -> list[str]:
+    return [
+        name
+        for name, required, _ in ENV_KEYS
+        if (required or not required_only) and env(name) is None
+    ]
+
+
+# --- models -----------------------------------------------------------------
+SONNET_MODEL = "claude-sonnet-4-6"  # query expansion, ranking, synthesis, awards, anti-patterns
+HAIKU_MODEL = "claude-haiku-4-5-20251001"  # annotation batches (cheaper, high volume)
+
+# Server-side web search tool for the Anthropic API. Per SPEC.md this is the
+# locked value; if the API rejects the type string, switch to
+# "web_search_20260209" (the current variant for claude-sonnet-4-6, verified
+# 2026-07-18) and record the deviation in PROGRESS.md.
+WEB_SEARCH_TOOL = {"type": "web_search_20250305", "name": "web_search"}
+
+# --- limits and guardrails --------------------------------------------------
+SOURCE_CAPS = {
+    "youtube": 25,
+    "instagram": 50,
+    "tiktok": 50,
+    "meta_ads": 30,
+    "awards": 12,
+}
+YOUTUBE_MAX_SEARCH_CALLS = 5  # search costs 100 quota units; daily cap is 10,000
+APIFY_COST_CEILING_USD = 2.00  # abort above this projection unless --force
+APIFY_POLL_INTERVAL_SECONDS = 10
+APIFY_POLL_CEILING_SECONDS = 300
+HTTP_TIMEOUT_SECONDS = 30.0
+
+# --- Apify actors -----------------------------------------------------------
+# Actor IDs are pinned here (never hardcoded in adapters). None = not yet
+# pinned; phase 2 verifies the current best-maintained actor in the Apify
+# store before first use and records the verification date.
+APIFY_ACTORS: dict[str, str | None] = {
+    "instagram": None,  # historical default: apify/instagram-hashtag-scraper — verify in phase 2
+    "tiktok": None,  # clockworks' TikTok scrapers are the historical default — verify in phase 2
+    "meta_ads": None,  # public Meta Ad Library scraper — pick in phase 2
+}
+
+
+# --- logging ----------------------------------------------------------------
+class _RedactSecrets(logging.Filter):
+    """Replace any configured secret value that leaks into a log line."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        msg = record.getMessage()
+        for name, _, _ in ENV_KEYS:
+            value = os.environ.get(name)
+            if value and value in msg:
+                msg = msg.replace(value, f"<{name} redacted>")
+        record.msg = msg
+        record.args = ()
+        return True
+
+
+def setup_logging(level: int = logging.INFO) -> None:
+    handler = logging.StreamHandler()
+    handler.setFormatter(
+        logging.Formatter("%(asctime)s %(levelname)-7s %(name)s: %(message)s")
+    )
+    handler.addFilter(_RedactSecrets())
+    root = logging.getLogger()
+    root.handlers[:] = [handler]
+    root.setLevel(level)
