@@ -3,7 +3,7 @@
 | Phase | What | Status | Blockers |
 |---|---|---|---|
 | 0 | Scaffold, config, logging, validate-env, pytest | done | — |
-| 1 | Brief intake + query expansion | todo | live test needs ANTHROPIC_API_KEY |
+| 1 | Brief intake + query expansion | pending-credential | unit tests pass (10); live expand + STOP POINT 1 eyeball need ANTHROPIC_API_KEY |
 | 2 | Source adapters (YouTube, IG, TikTok, Meta ads, awards) | todo | live smokes need YOUTUBE_API_KEY / APIFY_TOKEN / ANTHROPIC_API_KEY |
 | 3 | Normalization + dedup | todo | — |
 | 4 | LLM ranking | todo | live tests need ANTHROPIC_API_KEY |

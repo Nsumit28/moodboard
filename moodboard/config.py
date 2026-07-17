@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import datetime
 import logging
 import os
+import secrets
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -98,6 +100,19 @@ APIFY_ACTORS: dict[str, str | None] = {
     "tiktok": None,  # clockworks' TikTok scrapers are the historical default — verify in phase 2
     "meta_ads": None,  # public Meta Ad Library scraper — pick in phase 2
 }
+
+
+# --- run directories --------------------------------------------------------
+def new_run_dir(runs_dir: Path | None = None) -> Path:
+    """Create runs/{run_id}/ with raw/ and errors/ subdirs; return its path."""
+    base = runs_dir or RUNS_DIR
+    run_id = (
+        datetime.datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + secrets.token_hex(2)
+    )
+    run_dir = base / run_id
+    (run_dir / "raw").mkdir(parents=True)
+    (run_dir / "errors").mkdir()
+    return run_dir
 
 
 # --- logging ----------------------------------------------------------------

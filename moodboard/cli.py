@@ -28,8 +28,23 @@ def cmd_validate_env(args: argparse.Namespace) -> int:
 
 
 def cmd_expand(args: argparse.Namespace) -> int:
-    print("expand is not built yet (phase 1)")
-    return 2
+    from moodboard import expand as expand_mod
+    from moodboard.llm import LLMJsonError
+
+    if config.env("ANTHROPIC_API_KEY") is None:
+        print("ANTHROPIC_API_KEY is missing — run `moodboard validate-env` for instructions")
+        return 1
+    brief = expand_mod.load_brief(args.brief)
+    run_dir = config.new_run_dir()
+    try:
+        plan = expand_mod.expand(brief, run_dir)
+    except LLMJsonError as exc:
+        print(f"expansion failed: {exc}")
+        print(f"raw model output saved under {run_dir / 'errors'}")
+        return 1
+    print(plan.model_dump_json(indent=2))
+    print(f"\nrun dir: {run_dir}")
+    return 0
 
 
 def cmd_fetch(args: argparse.Namespace) -> int:
