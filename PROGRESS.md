@@ -3,7 +3,7 @@
 | Phase | What | Status | Blockers |
 |---|---|---|---|
 | 0 | Scaffold, config, logging, validate-env, pytest | done | — |
-| 1 | Brief intake + query expansion | pending-credential | unit tests pass (10); live expand + STOP POINT 1 eyeball need ANTHROPIC_API_KEY |
+| 1 | Brief intake + query expansion | done | live test passed via Gemini 2026-07-18; QueryPlan shown at STOP POINT 1 |
 | 2 | Source adapters (YouTube, IG, TikTok, Meta ads, awards) | todo | live smokes need YOUTUBE_API_KEY / APIFY_TOKEN / ANTHROPIC_API_KEY |
 | 3 | Normalization + dedup | todo | — |
 | 4 | LLM ranking | todo | live tests need ANTHROPIC_API_KEY |
@@ -26,6 +26,19 @@ Statuses: todo / building / tests-passing / pending-credential / done
   GEMINI_FAST_MODEL). Web-search steps use Gemini google_search grounding
   instead of Anthropic's web_search tool. validate-env now reports 7 keys
   (GEMINI_API_KEY added as the free LLM alternative).
+- **Gemini 2.5 models gated for new accounts (found 2026-07-18).** They appear
+  in the models list but 404 on generateContent ("no longer available to new
+  users"). Defaults re-pinned to verified-working `gemini-3.5-flash` (strong)
+  and `gemini-3.1-flash-lite` (fast) after probing the account's key.
+
+## Credential status (2026-07-18, pre-flighted with read-only calls)
+
+- GEMINI_API_KEY: valid (LLM provider)
+- YOUTUBE_API_KEY: valid
+- NOTION_TOKEN: valid (bot "Moodboard"); NOTION_PARENT_PAGE_ID: valid (page "Moodboard")
+- ANTHROPIC_API_KEY: was invalid (401) — blanked in .env so Gemini is selected
+- APIFY_TOKEN: **invalid (401)** — re-copy from apify.com console before phase 2b
+- NOTION_DATABASE_ID: unset (tool will create the database and print its id)
 
 - Repo lives at `~/Developer/moodboard/` (working directory was not an empty git
   repo as the spec assumed; it contains unrelated projects).
@@ -34,9 +47,3 @@ Statuses: todo / building / tests-passing / pending-credential / done
   2026-07-18; web-search tool type `web_search_20250305` will be tried first and
   switched to `web_search_20260209` only if the API rejects it.)
 
-## Credential status (2026-07-18)
-
-All six env keys are MISSING (no shell env, no `.env`). Run
-`uv run moodboard validate-env` for per-key acquisition instructions. Live tests
-are marked pending-credential until keys are provided; fixture tests run without
-credentials.

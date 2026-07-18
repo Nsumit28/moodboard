@@ -84,10 +84,11 @@ WEB_SEARCH_TOOL = {"type": "web_search_20250305", "name": "web_search"}
 
 # Gemini fallback (deviation, user-approved 2026-07-18 — see PROGRESS.md):
 # used for every LLM step when ANTHROPIC_API_KEY is absent but GEMINI_API_KEY
-# is set. Defaults are stable free-tier model IDs; override via env (e.g.
-# GEMINI_STRONG_MODEL=gemini-3-flash-preview) without touching code.
-GEMINI_STRONG_MODEL = os.environ.get("GEMINI_STRONG_MODEL", "gemini-2.5-flash")
-GEMINI_FAST_MODEL = os.environ.get("GEMINI_FAST_MODEL", "gemini-2.5-flash-lite")
+# is set. gemini-2.5-* return 404 "no longer available to new users" on fresh
+# keys (probed 2026-07-18), so defaults are the Gemini 3 stable IDs verified
+# working with this account. Override via env without touching code.
+GEMINI_STRONG_MODEL = os.environ.get("GEMINI_STRONG_MODEL", "gemini-3.5-flash")
+GEMINI_FAST_MODEL = os.environ.get("GEMINI_FAST_MODEL", "gemini-3.1-flash-lite")
 GEMINI_EQUIVALENTS = {
     SONNET_MODEL: GEMINI_STRONG_MODEL,  # expansion, ranking, synthesis, awards, anti-patterns
     HAIKU_MODEL: GEMINI_FAST_MODEL,  # annotation batches
