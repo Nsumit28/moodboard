@@ -9,7 +9,7 @@
 | 4 | LLM ranking | tests-passing | 5 unit tests pass; live board built for STOP POINT 3 (decoy scored 5/cut, 26 distinct scores, 18 kept across 4 platforms) — awaiting relevance sign-off |
 | 5 | Annotation | done | 7 unit tests pass; live-verified on 18 kept refs (all annotated, all hooks in-taxonomy, 18/18 distinct why_it_performed) |
 | 6 | Notion output + synthesis | done | 12 unit tests pass; LIVE WRITE confirmed 2026-07-19 — 18 pages + synthesis in db 3a1dbe0b…, covers render, IG cover-skipped, idempotency rerun created=0/skipped=18, 400-handling names offending property |
-| 7 | Anti-patterns | todo | needs ANTHROPIC_API_KEY |
+| 7 | Anti-patterns | tests-passing | 5 unit tests pass; live returns 0 gracefully while Gemini daily quota is exhausted — live check pending quota reset (midnight Pacific) |
 | 8 | End-to-end acceptance + report | todo | — |
 
 Statuses: todo / building / tests-passing / pending-credential / done
