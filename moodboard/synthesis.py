@@ -58,12 +58,17 @@ Return JSON: {{"paragraph": "..."}}"""
             max_tokens=1500,
         )
         return result.paragraph.strip()
-    except llm.LLMJsonError:
-        log.warning("synthesis paragraph failed to parse — using a mechanical fallback")
+    except Exception as exc:
+        # Never let the paragraph crash the synthesis page — any LLM failure
+        # (parse error, rate limit, network) degrades to a mechanical summary.
+        log.warning("synthesis paragraph unavailable (%s) — using a mechanical fallback", exc)
         hooks = ", ".join(sorted({r.hook_type for r in top if r.hook_type}))
+        levers = ", ".join(sorted({r.emotional_lever for r in top if r.emotional_lever}))
         return (
-            f"The top references cluster around {hooks}. They favour raw, "
-            f"location-specific footage over polished studio work."
+            f"The top references cluster around {hooks or 'varied hooks'} and pull "
+            f"on {levers or 'core emotions'}. They favour raw, location-specific "
+            f"footage over polished studio work — matching the brief's "
+            f"{', '.join(brief.brand_adjectives)} positioning."
         )
 
 

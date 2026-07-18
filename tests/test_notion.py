@@ -86,6 +86,34 @@ def test_select_names_strip_commas():
     assert "," not in props["Format"]["select"]["name"]
 
 
+def test_notion_400_names_offending_property(monkeypatch):
+    import httpx
+
+    from moodboard.notion_out import NotionClient, NotionError
+
+    monkeypatch.setenv("NOTION_TOKEN", "test-token")
+    client = NotionClient()
+    request = httpx.Request("POST", "https://api.notion.com/v1/pages")
+    bad_response = httpx.Response(
+        400, request=request,
+        json={"code": "validation_error", "message": "Score is expected to be number."},
+    )
+
+    def fake_post(url, json, headers, timeout):
+        return bad_response
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    body = {"properties": {"Score": {"rich_text": []}, "Name": {"title": []}}}
+    try:
+        client._post("/pages", body)
+        assert False, "should have raised"
+    except NotionError as exc:
+        message = str(exc)
+        assert "400" in message
+        assert "Score" in message  # names the offending property
+        assert "rich_text" in message  # and its value
+
+
 # --- synthesis --------------------------------------------------------------
 def test_synthesis_blocks_have_all_four_sections(monkeypatch, tmp_path):
     from moodboard import llm

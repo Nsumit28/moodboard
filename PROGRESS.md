@@ -8,7 +8,7 @@
 | 3 | Normalization + dedup | done | 11 unit tests pass; verified live on real run data (82 refs normalized) |
 | 4 | LLM ranking | tests-passing | 5 unit tests pass; live board built for STOP POINT 3 (decoy scored 5/cut, 26 distinct scores, 18 kept across 4 platforms) — awaiting relevance sign-off |
 | 5 | Annotation | done | 7 unit tests pass; live-verified on 18 kept refs (all annotated, all hooks in-taxonomy, 18/18 distinct why_it_performed) |
-| 6 | Notion output + synthesis | tests-passing | 11 unit tests pass; dry-run validated clean on real 18-ref data (0 problems, IG cover-skip correct); live write awaits STOP POINT 4 confirmation |
+| 6 | Notion output + synthesis | done | 12 unit tests pass; LIVE WRITE confirmed 2026-07-19 — 18 pages + synthesis in db 3a1dbe0b…, covers render, IG cover-skipped, idempotency rerun created=0/skipped=18, 400-handling names offending property |
 | 7 | Anti-patterns | todo | needs ANTHROPIC_API_KEY |
 | 8 | End-to-end acceptance + report | todo | — |
 
@@ -53,6 +53,15 @@ Statuses: todo / building / tests-passing / pending-credential / done
   dedup key collapsed distinct ads into one. Normalizer now keys off
   `ad_library_url` (per ad), and skips `{error, errorCode}` "ads not found"
   items the actor returns for zero-hit queries.
+- **Gemini free-tier daily quota (2026-07-19).** After a day of expand/rank/
+  annotate/synthesis calls the account hit persistent 429s on non-grounded
+  gemini-3.5-flash (free RPD is ~250/day). The synthesis paragraph now degrades
+  to a mechanical summary on ANY llm failure (not just parse errors), so a rate
+  limit never crashes a run — verified live. Quota resets midnight Pacific.
+  Same consideration applies to phase 7 anti-patterns.
+- **Live Notion database:** 3a1dbe0b-8e07-8199-a638-d881d1114f3d (under the
+  "Moodboard" test page). Add as NOTION_DATABASE_ID to reuse instead of
+  creating a new database each run.
 
 ## Credential status (2026-07-18, pre-flighted with read-only calls)
 
