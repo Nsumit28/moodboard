@@ -1,34 +1,65 @@
 [
   {
-    "ad_archive_id": "1200000000000001",
-    "page_name": "Nike",
-    "page_id": "15087023444",
-    "publisher_platform": ["FACEBOOK", "INSTAGRAM"],
-    "start_date": 1750000000,
-    "url": "https://www.facebook.com/ads/library/?id=1200000000000001",
+    "ad_archive_id": "1805513237096616",
+    "ad_library_url": "https://www.facebook.com/ads/library/?id=1805513237096616",
+    "page_name": "Urban Dental and Medical Clinic",
+    "page_id": "668915256310928",
+    "publisher_platform": [
+      "FACEBOOK",
+      "INSTAGRAM",
+      "AUDIENCE_NETWORK",
+      "MESSENGER",
+      "WHATSAPP"
+    ],
+    "start_date": 1782975600,
+    "is_active": true,
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&q=urban%20run%20crew&search_type=keyword_unordered&media_type=all",
     "snapshot": {
-      "title": "Own The Streets",
-      "body": {"text": "Built for the block, not the podium. New Pegasus city pack."},
-      "images": [{"original_image_url": "https://scontent.xx.fbcdn.net/v/ad_img_001.jpg"}],
-      "videos": [],
-      "cta_text": "Shop now",
-      "page_profile_uri": "https://www.facebook.com/nike"
+      "title": "Book your personalized Dental Implant Consultation",
+      "body": {
+        "text": "Dental implants are everywhere in Bangalore. But here's what most people don't ask before getting one \u2014 which brand is inside?\n\nCheaper, lesser-known implants may work fine today. But 5 years from now, will components be available? Will your dentist abroad recognise the system?\n\nAt Urban Dental Clinic, Horamavu, we only place globally accepted implants \u2014 Straumann, Nobel Biocare, Osstem & Implant Swiss \u2014 brands trusted by dentists worldwide. Backed by up to 20 years warranty and a 98% success rate.\n\nOne decision. Decades of confidence.\n\n\ud83d\udccd Book your consultation at Urban Dental Clinic, Horamavu, Bangalore today."
+      },
+      "caption": "api.whatsapp.com",
+      "cta_text": "Send WhatsApp message",
+      "images": [],
+      "videos": [
+        {
+          "video_hd_url": "https://video-gru1-2.xx.fbcdn.net/o1/v/t2/f2/m366/AQMVumQVmgYBW3oeiBHASA4W2cYOu5c09Grlf9ISvDojgB2AsF-8C3gNRTvLg4IzS1e5HOrvEOF-WjZe42qI06HmNCXbS9-iLzLWVaSyRblcnQ.mp4?_nc_cat=103&_nc_sid=b66105&_nc_ht=video-gru1-2.xx.fbcdn.net&_nc_ohc=SVDmJMzFNukQ7kNvwGXezPy&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjEyNTQ2NjQ3OTk1MjcyMjQsImFzc2V0X2FnZV9kYXlzIjoxMTUsInZpX3VzZWNhc2VfaWQiOjEwNzk5LCJkdXJhdGlvbl9zIjo2MiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=7359463f82bd6a07&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8zMTQ4REFBMTc1OTVCODdEODhBNjJDRjRCOUVDOTA5MF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzVDNDgzRUYxMzNFODk4MTcxMzI0QUE3OTY1Q0JGQUE0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwKIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRUAACbwhIGbjce6BBUCKAJDMywXQE8mZmZmZmYYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=KCnNWbaTEqdql72g3OZ76A&_nc_ss=7f289&_nc_zt=28&oh=00_AQCSeT2QehWFM3cGr0WH4fNtWbOfx7AmnJ3ZfeV8gHmXHQ&oe=6A612271",
+          "video_preview_image_url": "https://scontent-gru1-2.xx.fbcdn.net/v/t39.35426-6/656902838_1756704888634716_4801504147182716587_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=WKd2doxCNRIQ7kNvwHyT3Oe&_nc_oc=Adov9IR5JC2P030YrOEeJ38iu8HB7AeVKki9pzHq0yOB2CXRzu0PwZdgVS6S4pnTRt8&_nc_zt=14&_nc_ht=scontent-gru1-2.xx&_nc_gid=KCnNWbaTEqdql72g3OZ76A&_nc_ss=7f289&oh=00_AQCjQYTChxx_o2vGNhH4tvzI_xD1t37mOx9DUdQ7GnzXLg&oe=6A611FC6",
+          "video_sd_url": "https://video-gru1-2.xx.fbcdn.net/o1/v/t2/f2/m412/AQOw_4IlpsF_v36MYr3QzHJMgRKhNuFE9VFFmyZHr43iJnh3GhJK1IlrOcftJ2zK1uwO7NNuZ7Reg5Xu935q10rr9TP8xQVD5vxPUKjlpA.mp4?_nc_cat=100&_nc_sid=ef5aa3&_nc_ht=video-gru1-2.xx.fbcdn.net&_nc_ohc=qgANmhkP39QQ7kNvwEFqqUI&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMzYwLnN2ZV9zZCIsInhwdl9hc3NldF9pZCI6MTI1NDY2NDc5OTUyNzIyNCwiYXNzZXRfYWdlX2RheXMiOjExNSwidmlfdXNlY2FzZV9pZCI6MTA3OTksImR1cmF0aW9uX3MiOjYyLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=KCnNWbaTEqdql72g3OZ76A&_nc_ss=7f289&_nc_zt=28&oh=00_AQDKD981BvcGl0JKZdLPn7SsEo6FgyRAmQNXGgwUSDLHkg&oe=6A61429A",
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": null
+        }
+      ]
     }
   },
   {
-    "ad_archive_id": "1200000000000002",
-    "page_name": "HOKA",
-    "page_id": "31337000001",
-    "publisher_platform": ["INSTAGRAM"],
-    "start_date": 1751000000,
-    "url": "https://www.facebook.com/ads/library/?id=1200000000000002",
+    "ad_archive_id": "3785945251729499",
+    "ad_library_url": "https://www.facebook.com/ads/library/?id=3785945251729499",
+    "page_name": "Centro Shoes",
+    "page_id": "198435356947138",
+    "publisher_platform": [
+      "FACEBOOK",
+      "INSTAGRAM",
+      "AUDIENCE_NETWORK"
+    ],
+    "start_date": 1716188400,
+    "is_active": true,
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&q=adidas&search_type=keyword_unordered&media_type=all",
     "snapshot": {
-      "title": "Fly Human Fly",
-      "body": {"text": "Cushion that carries your daily 5k."},
+      "title": "Centro Shoes",
+      "body": {
+        "text": "South India's biggest chain of footwear stores, Centro Shoes is now open in Indore. Join us for the grand opening at Malhar Mega Mall, AB Road, Indore, Madhya Pradesh"
+      },
+      "caption": "google.com",
+      "cta_text": "Get directions",
       "images": [],
-      "videos": [{"video_preview_image_url": "https://scontent.xx.fbcdn.net/v/ad_vid_002.jpg"}],
-      "cta_text": "Learn more",
-      "page_profile_uri": "https://www.facebook.com/hoka"
+      "videos": []
     }
+  },
+  {
+    "error": "Ads not found",
+    "errorCode": "ADS_NOT_FOUND",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&q=raw%20running%20shoes%20ad&search_type=keyword_unordered&media_type=all"
   }
 ]

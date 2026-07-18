@@ -127,12 +127,17 @@ def norm_tiktok(item: dict) -> Reference:
 
 
 def norm_meta_ads(item: dict) -> Reference:
+    if item.get("error") or item.get("errorCode"):
+        raise ValueError(f"ad library error item: {item.get('errorCode')}")
     ad_id = item.get("ad_archive_id") or item.get("adArchiveID")
-    url = item.get("url") or (
+    # NB: item["url"] is the per-QUERY search URL (shared across every ad in a
+    # search), so it must NOT be used as the id — that collapses distinct ads.
+    # The per-ad address is ad_library_url, else built from the archive id.
+    url = item.get("ad_library_url") or (
         f"https://www.facebook.com/ads/library/?id={ad_id}" if ad_id else None
     )
     if not url:
-        raise ValueError("no url/ad_archive_id")
+        raise ValueError("no ad_library_url/ad_archive_id")
     snapshot = item.get("snapshot") or {}
     body = (snapshot.get("body") or {}).get("text") or ""
     images = snapshot.get("images") or []

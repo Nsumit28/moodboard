@@ -32,18 +32,24 @@ class YouTubeAdapter(BaseAdapter):
         for query in plan.youtube_queries[: config.YOUTUBE_MAX_SEARCH_CALLS]:
             if len(video_ids) >= limit:
                 break
-            data = self._get(
-                SEARCH_URL,
-                {
-                    "part": "snippet",
-                    "q": query,
-                    "type": "video",
-                    "order": "viewCount",
-                    "maxResults": 25,
-                    "key": key,
-                },
-            )
-            self.record_raw(f"search:{query}", data)
+            # order=viewCount silently returns 0 items for narrow queries even
+            # when totalResults is large (sparse viewCount index — verified
+            # 2026-07-18); fall back to relevance so niche queries aren't lost.
+            for order in ("viewCount", "relevance"):
+                data = self._get(
+                    SEARCH_URL,
+                    {
+                        "part": "snippet",
+                        "q": query,
+                        "type": "video",
+                        "order": order,
+                        "maxResults": 25,
+                        "key": key,
+                    },
+                )
+                self.record_raw(f"search:{order}:{query}", data)
+                if data.get("items"):
+                    break
             for item in data.get("items", []):
                 video_id = (item.get("id") or {}).get("videoId")
                 if video_id and video_id not in video_ids:

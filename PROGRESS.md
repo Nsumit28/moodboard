@@ -5,8 +5,8 @@
 | 0 | Scaffold, config, logging, validate-env, pytest | done | — |
 | 1 | Brief intake + query expansion | done | live test passed via Gemini 2026-07-18; QueryPlan shown at STOP POINT 1 |
 | 2 | Source adapters (YouTube, IG, TikTok, Meta ads, awards, Pinterest) | done | all live smokes passed 2026-07-18 (YouTube, awards free; IG/TikTok/MetaAds/Pinterest paid, ~$0.13 total); CLI `fetch` verified live via Pinterest |
-| 3 | Normalization + dedup | todo | — |
-| 4 | LLM ranking | todo | live tests need ANTHROPIC_API_KEY |
+| 3 | Normalization + dedup | done | 11 unit tests pass; verified live on real run data (82 refs normalized) |
+| 4 | LLM ranking | tests-passing | 5 unit tests pass; live board built for STOP POINT 3 (decoy scored 5/cut, 26 distinct scores, 18 kept across 4 platforms) — awaiting relevance sign-off |
 | 5 | Annotation | todo | needs ANTHROPIC_API_KEY |
 | 6 | Notion output + synthesis | todo | live write needs NOTION_TOKEN + NOTION_PARENT_PAGE_ID |
 | 7 | Anti-patterns | todo | needs ANTHROPIC_API_KEY |
@@ -43,6 +43,16 @@ Statuses: todo / building / tests-passing / pending-credential / done
   divides the total budget across queries. QueryPlan gained optional
   `pinterest_search_queries`; platform enum/caps/brief updated. Metrics will
   gain a `saves` field in phase 3 (Pinterest's engagement signal).
+- **YouTube `order=viewCount` returns 0 items for narrow queries (2026-07-19).**
+  Verified: "gritty street running ad Mumbai" gives 0 items under viewCount
+  despite totalResults=1611, but 25 under relevance. The adapter now tries
+  viewCount first (spec intent: surface high-view content) and falls back to
+  relevance per query when viewCount yields nothing.
+- **Meta Ad Library per-ad URL fix (2026-07-19).** The actor's item `url` field
+  is the shared per-query SEARCH url, not the per-ad address — using it as the
+  dedup key collapsed distinct ads into one. Normalizer now keys off
+  `ad_library_url` (per ad), and skips `{error, errorCode}` "ads not found"
+  items the actor returns for zero-hit queries.
 
 ## Credential status (2026-07-18, pre-flighted with read-only calls)
 

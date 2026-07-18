@@ -99,6 +99,16 @@ def test_meta_ads_metrics_stay_none():
         assert ref.engagement_rate is None
 
 
+def test_meta_ads_skips_error_items_and_keeps_ads_distinct():
+    fixture = load("meta_ads.json")  # 2 real ads (distinct ad_library_url) + 1 error
+    refs = normalize({"meta_ads": fixture})
+    # error item dropped; the two real ads must NOT collapse (per-ad url, not
+    # the shared search url)
+    assert len(refs) == 2
+    assert len({ref.id for ref in refs}) == 2
+    assert all("/ads/library/?id=" in ref.url for ref in refs)
+
+
 def test_unmappable_item_skipped_not_fatal():
     refs = normalize({"tiktok": [{"garbage": True}, load("tiktok.json")[0]]})
     assert len(refs) == 1

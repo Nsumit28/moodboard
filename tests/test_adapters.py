@@ -182,9 +182,11 @@ def test_tiktok_fixture_passes_search_queries(monkeypatch, run_dir):
 
 def test_meta_ads_fixture_builds_library_urls(monkeypatch, run_dir):
     monkeypatch.setenv("APIFY_TOKEN", "test-token")
-    calls = fake_run_actor(monkeypatch, MetaAdsAdapter, [load("meta_ads.json")])
+    fixture = load("meta_ads.json")
+    calls = fake_run_actor(monkeypatch, MetaAdsAdapter, [fixture])
     items = MetaAdsAdapter(run_dir).fetch(PLAN, 10)
-    assert len(items) == 2
+    # adapter returns raw items verbatim (error object included) — normalize filters
+    assert len(items) == len(fixture)
     urls = [entry["url"] for entry in calls[0]["urls"]]
     assert any("q=nike" in url for url in urls)
     assert all("facebook.com/ads/library" in url for url in urls)
