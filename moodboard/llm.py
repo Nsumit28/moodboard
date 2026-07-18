@@ -121,8 +121,10 @@ def _gemini_retryable(exc: BaseException) -> bool:
 
 
 @retry(
-    stop=stop_after_attempt(3),
-    wait=wait_exponential(multiplier=2, max=30),
+    # Free-tier Gemini rate limits are per-minute windows, so back off in
+    # tens of seconds, not seconds: waits ~20s, 40s, 70s across 4 attempts.
+    stop=stop_after_attempt(4),
+    wait=wait_exponential(multiplier=10, max=70),
     retry=retry_if_exception(_gemini_retryable),
     reraise=True,
 )

@@ -59,8 +59,23 @@ def cmd_expand(args: argparse.Namespace) -> int:
 
 
 def cmd_fetch(args: argparse.Namespace) -> int:
-    print("fetch is not built yet (phase 2)")
-    return 2
+    from moodboard import expand as expand_mod
+    from moodboard.adapters import REGISTRY
+
+    if config.llm_provider() is None:
+        print("no LLM key found — fetch needs a QueryPlan, which needs expansion")
+        return 1
+    brief = expand_mod.load_brief(args.brief)
+    run_dir = config.new_run_dir()
+    plan = expand_mod.expand(brief, run_dir)
+    adapter = REGISTRY[args.source](run_dir, force=args.force)
+    items = adapter.fetch(plan, args.limit)
+    print(f"{args.source}: {len(items)} items")
+    error_file = run_dir / "errors" / f"{args.source}.json"
+    if error_file.exists():
+        print(f"degraded — {error_file.read_text()}")
+    print(f"run dir: {run_dir}")
+    return 0 if items else 1
 
 
 def cmd_run(args: argparse.Namespace) -> int:
@@ -88,6 +103,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fetch.add_argument("--brief", required=True, help="path to a brief YAML")
     p_fetch.add_argument("--source", required=True, choices=SOURCES)
     p_fetch.add_argument("--limit", type=int, default=None)
+    p_fetch.add_argument("--force", action="store_true", help="override the Apify cost guardrail")
     p_fetch.set_defaults(func=cmd_fetch)
 
     p_run = sub.add_parser("run", help="full pipeline: expand -> fetch -> notion")

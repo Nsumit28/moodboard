@@ -1,0 +1,38 @@
+{
+  "kind": "youtube#videoListResponse",
+  "items": [
+    {
+      "kind": "youtube#video",
+      "id": "vidAAA1111",
+      "snippet": {
+        "title": "Nike - Gritty City Run",
+        "channelTitle": "Nike",
+        "publishedAt": "2025-11-02T09:00:00Z",
+        "thumbnails": {"high": {"url": "https://i.ytimg.com/vi/vidAAA1111/hqdefault.jpg"}}
+      },
+      "statistics": {"viewCount": "2400000", "likeCount": "51000", "commentCount": "1800"}
+    },
+    {
+      "kind": "youtube#video",
+      "id": "vidBBB2222",
+      "snippet": {
+        "title": "Adidas Gully Crew",
+        "channelTitle": "adidas",
+        "publishedAt": "2025-08-14T12:30:00Z",
+        "thumbnails": {"high": {"url": "https://i.ytimg.com/vi/vidBBB2222/hqdefault.jpg"}}
+      },
+      "statistics": {"viewCount": "910000", "likeCount": "22000", "commentCount": "640"}
+    },
+    {
+      "kind": "youtube#video",
+      "id": "vidCCC3333",
+      "snippet": {
+        "title": "Midnight Runners Mumbai",
+        "channelTitle": "Midnight Runners",
+        "publishedAt": "2026-01-20T18:00:00Z",
+        "thumbnails": {"high": {"url": "https://i.ytimg.com/vi/vidCCC3333/hqdefault.jpg"}}
+      },
+      "statistics": {"viewCount": "150000", "likeCount": "8000"}
+    }
+  ]
+}

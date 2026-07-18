@@ -1,0 +1,10 @@
+{
+  "items": [
+    {"url": "https://www.youtube.com/watch?v=WYP9AGtLvRg", "title": "Nike - Dream Crazy", "brand": "Nike", "year": 2018, "why_famous": "Kaepernick spot; Cannes Lions Grand Prix, Emmy winner"},
+    {"url": "https://www.youtube.com/watch?v=c8aISDQ5aME", "title": "Nike - You Can't Stop Us", "brand": "Nike", "year": 2020, "why_famous": "Split-screen editing landmark; most-awarded film of its year"},
+    {"url": "https://www.youtube.com/watch?v=1VYIxjPXBco", "title": "adidas - Break Free", "brand": "adidas", "year": 2017, "why_famous": "Viral spec film about an old man escaping a retirement home to run"},
+    {"url": "https://www.youtube.com/watch?v=Kb3O8dB0dUk", "title": "Under Armour - Rule Yourself (Phelps)", "brand": "Under Armour", "year": 2016, "why_famous": "Cannes Lions Film Grand Prix; training-in-the-dark insight"},
+    {"url": "https://www.adsoftheworld.com/campaigns/dream-crazier", "title": "Nike - Dream Crazier", "brand": "Nike", "year": 2019, "why_famous": "Serena-narrated follow-up celebrating women athletes"},
+    {"url": "https://www.adsoftheworld.com/campaigns/find-your-greatness", "title": "Nike - Find Your Greatness", "brand": "Nike", "year": 2012, "why_famous": "London 2012 ambush; everyday athletes over elites"}
+  ]
+}

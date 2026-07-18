@@ -118,14 +118,29 @@ APIFY_POLL_CEILING_SECONDS = 300
 HTTP_TIMEOUT_SECONDS = 30.0
 
 # --- Apify actors -----------------------------------------------------------
-# Actor IDs are pinned here (never hardcoded in adapters). None = not yet
-# pinned; phase 2 verifies the current best-maintained actor in the Apify
-# store before first use and records the verification date.
-APIFY_ACTORS: dict[str, str | None] = {
-    "instagram": None,  # historical default: apify/instagram-hashtag-scraper — verify in phase 2
-    "tiktok": None,  # clockworks' TikTok scrapers are the historical default — verify in phase 2
-    "meta_ads": None,  # public Meta Ad Library scraper — pick in phase 2
+# Actor IDs are pinned here (never hardcoded in adapters). All three verified
+# in the Apify store on 2026-07-18 (usage, success rate, FREE-tier pricing).
+APIFY_ACTORS: dict[str, str] = {
+    # official Apify actor; 71k users, 99% success
+    "instagram": "apify/instagram-hashtag-scraper",
+    # clockworks is still the dominant TikTok scraper; 220k users, 92% success
+    "tiktok": "clockworks/tiktok-scraper",
+    # most-used public Ad Library scraper; 34k users, 99.8% success
+    "meta_ads": "curious_coder/facebook-ads-library-scraper",
 }
+# FREE-tier store prices per dataset item (USD), used for the cost projection
+# guard. Re-check in the store if a run's actual charge diverges.
+APIFY_PRICES_USD = {
+    "instagram": 0.0026,
+    "tiktok": 0.0037,
+    "meta_ads": 0.00075,
+}
+APIFY_START_FEES_USD = {
+    "instagram": 0.0,
+    "tiktok": 0.001,
+    "meta_ads": 0.0,
+}
+META_ADS_COUNTRY = "IN"  # brief audience is Indian metros; Ad Library search is per-country
 
 
 # --- run directories --------------------------------------------------------

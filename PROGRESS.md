@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 0 | Scaffold, config, logging, validate-env, pytest | done | — |
 | 1 | Brief intake + query expansion | done | live test passed via Gemini 2026-07-18; QueryPlan shown at STOP POINT 1 |
-| 2 | Source adapters (YouTube, IG, TikTok, Meta ads, awards) | todo | live smokes need YOUTUBE_API_KEY / APIFY_TOKEN / ANTHROPIC_API_KEY |
+| 2 | Source adapters (YouTube, IG, TikTok, Meta ads, awards) | tests-passing | fixture tests pass (17); YouTube + awards live smokes passed 2026-07-18; paid Apify smokes await STOP POINT 2 sign-off (`RUN_PAID_SMOKES=1`) |
 | 3 | Normalization + dedup | todo | — |
 | 4 | LLM ranking | todo | live tests need ANTHROPIC_API_KEY |
 | 5 | Annotation | todo | needs ANTHROPIC_API_KEY |
@@ -30,6 +30,13 @@ Statuses: todo / building / tests-passing / pending-credential / done
   in the models list but 404 on generateContent ("no longer available to new
   users"). Defaults re-pinned to verified-working `gemini-3.5-flash` (strong)
   and `gemini-3.1-flash-lite` (fast) after probing the account's key.
+- **Google Search grounding has ZERO free-tier quota (verified 2026-07-18):**
+  every `google_search`-grounded call returns 429 RESOURCE_EXHAUSTED on all
+  models while plain calls succeed. The web-search-backed steps therefore
+  branch: with ANTHROPIC_API_KEY the spec's grounded flow runs; on Gemini the
+  awards adapter asks the model for famous campaigns from knowledge and
+  resolves each to a real URL via the free YouTube Data API (~100 quota units
+  per item, ≤12 per run). Same branch will apply to phase 7 anti-patterns.
 
 ## Credential status (2026-07-18, pre-flighted with read-only calls)
 

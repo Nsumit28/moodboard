@@ -1,0 +1,34 @@
+[
+  {
+    "ad_archive_id": "1200000000000001",
+    "page_name": "Nike",
+    "page_id": "15087023444",
+    "publisher_platform": ["FACEBOOK", "INSTAGRAM"],
+    "start_date": 1750000000,
+    "url": "https://www.facebook.com/ads/library/?id=1200000000000001",
+    "snapshot": {
+      "title": "Own The Streets",
+      "body": {"text": "Built for the block, not the podium. New Pegasus city pack."},
+      "images": [{"original_image_url": "https://scontent.xx.fbcdn.net/v/ad_img_001.jpg"}],
+      "videos": [],
+      "cta_text": "Shop now",
+      "page_profile_uri": "https://www.facebook.com/nike"
+    }
+  },
+  {
+    "ad_archive_id": "1200000000000002",
+    "page_name": "HOKA",
+    "page_id": "31337000001",
+    "publisher_platform": ["INSTAGRAM"],
+    "start_date": 1751000000,
+    "url": "https://www.facebook.com/ads/library/?id=1200000000000002",
+    "snapshot": {
+      "title": "Fly Human Fly",
+      "body": {"text": "Cushion that carries your daily 5k."},
+      "images": [],
+      "videos": [{"video_preview_image_url": "https://scontent.xx.fbcdn.net/v/ad_vid_002.jpg"}],
+      "cta_text": "Learn more",
+      "page_profile_uri": "https://www.facebook.com/hoka"
+    }
+  }
+]

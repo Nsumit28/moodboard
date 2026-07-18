@@ -1,0 +1,26 @@
+[
+  {
+    "id": "7350000000000000001",
+    "text": "late night city run POV. the streets are ours #runtok",
+    "createTimeISO": "2026-06-15T22:30:00.000Z",
+    "webVideoUrl": "https://www.tiktok.com/@nightrunner.blr/video/7350000000000000001",
+    "diggCount": 184000,
+    "shareCount": 9200,
+    "playCount": 2100000,
+    "commentCount": 3100,
+    "videoMeta": {"coverUrl": "https://p16-sign.tiktokcdn-us.com/obj/cover001.jpg", "duration": 21},
+    "authorMeta": {"name": "nightrunner.blr", "nickName": "Night Runner BLR", "fans": 88000}
+  },
+  {
+    "id": "7350000000000000002",
+    "text": "beginner runner glow up, month 1 vs month 6",
+    "createTimeISO": "2026-05-02T07:10:00.000Z",
+    "webVideoUrl": "https://www.tiktok.com/@runwithme.in/video/7350000000000000002",
+    "diggCount": 45000,
+    "shareCount": 1800,
+    "playCount": 560000,
+    "commentCount": 950,
+    "videoMeta": {"coverUrl": "https://p16-sign.tiktokcdn-us.com/obj/cover002.jpg", "duration": 34},
+    "authorMeta": {"name": "runwithme.in", "nickName": "Run With Me", "fans": 21000}
+  }
+]
