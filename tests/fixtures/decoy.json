@@ -1,0 +1,13 @@
+{
+  "id": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+  "platform": "youtube",
+  "url": "https://www.youtube.com/watch?v=decoyCOOK01",
+  "title": "Creamy Butter Chicken Recipe — Easy 30 Minute Cooking Tutorial",
+  "creator": "HomeCook Kitchen",
+  "published_at": "2025-02-14T12:00:00Z",
+  "thumbnail_url": "https://i.ytimg.com/vi/decoyCOOK01/hqdefault.jpg",
+  "metrics": {"views": 4800000, "likes": 160000, "comments": 9000},
+  "engagement_rate": 0.0352,
+  "platform_percentile": 0.95,
+  "raw": {"note": "decoy: totally unrelated cooking content with huge metrics"}
+}
