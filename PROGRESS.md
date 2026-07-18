@@ -8,7 +8,7 @@
 | 3 | Normalization + dedup | done | 11 unit tests pass; verified live on real run data (82 refs normalized) |
 | 4 | LLM ranking | tests-passing | 5 unit tests pass; live board built for STOP POINT 3 (decoy scored 5/cut, 26 distinct scores, 18 kept across 4 platforms) — awaiting relevance sign-off |
 | 5 | Annotation | done | 7 unit tests pass; live-verified on 18 kept refs (all annotated, all hooks in-taxonomy, 18/18 distinct why_it_performed) |
-| 6 | Notion output + synthesis | todo | live write needs NOTION_TOKEN + NOTION_PARENT_PAGE_ID |
+| 6 | Notion output + synthesis | tests-passing | 11 unit tests pass; dry-run validated clean on real 18-ref data (0 problems, IG cover-skip correct); live write awaits STOP POINT 4 confirmation |
 | 7 | Anti-patterns | todo | needs ANTHROPIC_API_KEY |
 | 8 | End-to-end acceptance + report | todo | — |
 
