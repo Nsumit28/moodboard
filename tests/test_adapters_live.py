@@ -92,3 +92,14 @@ def test_tiktok_live_smoke(run_dir):
 def test_meta_ads_live_smoke(run_dir):
     items = MetaAdsAdapter(run_dir).fetch(make_plan(), 10)
     assert items, "no meta ads items"
+
+
+@needs_paid
+def test_pinterest_live_smoke(run_dir):
+    from moodboard.adapters.pinterest import PinterestAdapter
+
+    plan = make_plan(
+        pinterest_search_queries=["urban running aesthetic", "street running photography"]
+    )
+    items = PinterestAdapter(run_dir).fetch(plan, 10)
+    assert items, "no pinterest items"

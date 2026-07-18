@@ -49,6 +49,8 @@ category term like "{brief.category}" on its own.
 2-3 category search terms.
 - awards_search_phrases: 3-5 phrases for finding award-winning / canonical \
 campaigns in this category (Cannes Lions, D&AD, famous hero films).
+- pinterest_search_queries: 3-6 visual/aesthetic searches for mood-board \
+imagery (styles, scenes, photography looks — not product names).
 
 Return JSON with exactly this shape:
 {{
@@ -56,7 +58,8 @@ Return JSON with exactly this shape:
   "instagram_hashtags": ["...", "..."],
   "tiktok_keywords": ["...", "..."],
   "meta_ads_searches": ["...", "..."],
-  "awards_search_phrases": ["...", "..."]
+  "awards_search_phrases": ["...", "..."],
+  "pinterest_search_queries": ["...", "..."]
 }}"""
 
 

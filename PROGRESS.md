@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 0 | Scaffold, config, logging, validate-env, pytest | done | — |
 | 1 | Brief intake + query expansion | done | live test passed via Gemini 2026-07-18; QueryPlan shown at STOP POINT 1 |
-| 2 | Source adapters (YouTube, IG, TikTok, Meta ads, awards) | tests-passing | fixture tests pass (17); YouTube + awards live smokes passed 2026-07-18; paid Apify smokes await STOP POINT 2 sign-off (`RUN_PAID_SMOKES=1`) |
+| 2 | Source adapters (YouTube, IG, TikTok, Meta ads, awards, Pinterest) | done | all live smokes passed 2026-07-18 (YouTube, awards free; IG/TikTok/MetaAds/Pinterest paid, ~$0.13 total); CLI `fetch` verified live via Pinterest |
 | 3 | Normalization + dedup | todo | — |
 | 4 | LLM ranking | todo | live tests need ANTHROPIC_API_KEY |
 | 5 | Annotation | todo | needs ANTHROPIC_API_KEY |
@@ -37,6 +37,12 @@ Statuses: todo / building / tests-passing / pending-credential / done
   awards adapter asks the model for famous campaigns from knowledge and
   resolves each to a real URL via the free YouTube Data API (~100 quota units
   per item, ≤12 per run). Same branch will apply to phase 7 anti-patterns.
+- **Pinterest added as a sixth source (user-approved 2026-07-18, STOP POINT 2).**
+  Actor `fatihtahta/pinterest-scraper-search` ($0.00399/pin, cap 25 ≈ $0.10/run).
+  Its `limit` input is PER SEARCH QUERY (default 50000!) — the adapter always
+  divides the total budget across queries. QueryPlan gained optional
+  `pinterest_search_queries`; platform enum/caps/brief updated. Metrics will
+  gain a `saves` field in phase 3 (Pinterest's engagement signal).
 
 ## Credential status (2026-07-18, pre-flighted with read-only calls)
 

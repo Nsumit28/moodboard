@@ -9,7 +9,7 @@ from moodboard import config
 
 log = logging.getLogger("moodboard.cli")
 
-SOURCES = ["youtube", "instagram", "tiktok", "meta_ads", "awards"]
+SOURCES = ["youtube", "instagram", "tiktok", "meta_ads", "awards", "pinterest"]
 
 
 def cmd_validate_env(args: argparse.Namespace) -> int:

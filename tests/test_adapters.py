@@ -36,7 +36,9 @@ def run_dir(tmp_path):
 
 
 def test_registry_covers_all_sources():
-    assert sorted(REGISTRY) == ["awards", "instagram", "meta_ads", "tiktok", "youtube"]
+    assert sorted(REGISTRY) == [
+        "awards", "instagram", "meta_ads", "pinterest", "tiktok", "youtube",
+    ]
 
 
 # --- YouTube ----------------------------------------------------------------
@@ -190,6 +192,18 @@ def test_meta_ads_fixture_builds_library_urls(monkeypatch, run_dir):
 
 def test_ad_library_url_encodes_spaces():
     assert "q=on%20running" in ad_library_url("on running")
+
+
+def test_pinterest_fixture_divides_limit_across_queries(monkeypatch, run_dir):
+    from moodboard.adapters.pinterest import PinterestAdapter
+
+    monkeypatch.setenv("APIFY_TOKEN", "test-token")
+    calls = fake_run_actor(monkeypatch, PinterestAdapter, [load("pinterest.json")])
+    items = PinterestAdapter(run_dir).fetch(PLAN, 24)
+    assert len(items) == 2
+    assert calls[0]["queries"] == PLAN.pinterest_search_queries
+    # actor's `limit` is per query — must be total/len(queries), never the total
+    assert calls[0]["limit"] == 8
 
 
 # --- Awards -----------------------------------------------------------------

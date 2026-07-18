@@ -1,0 +1,30 @@
+[
+  {
+    "id": "981000000001",
+    "title": "Night run in the city",
+    "description": "moody urban running photography, rain + neon",
+    "pin_url": "https://www.pinterest.com/pin/981000000001/",
+    "image_url": "https://i.pinimg.com/originals/aa/bb/cc/nightrun.jpg",
+    "save_count": 4200,
+    "comment_count": 18,
+    "created_at": "2026-03-11T00:00:00Z",
+    "pinner": {"username": "urban.moods", "full_name": "Urban Moods", "follower_count": 51000},
+    "board": {"name": "Run aesthetics"},
+    "dominant_color": "#1a1a2e",
+    "link": "https://urbanmoods.example/blog/night-run"
+  },
+  {
+    "id": "981000000002",
+    "title": "Gully run crew",
+    "description": "street running crew portraits, mumbai",
+    "pin_url": "https://www.pinterest.com/pin/981000000002/",
+    "image_url": "https://i.pinimg.com/originals/dd/ee/ff/gullycrew.jpg",
+    "save_count": 980,
+    "comment_count": 4,
+    "created_at": "2026-05-02T00:00:00Z",
+    "pinner": {"username": "run.frames", "full_name": "Run Frames", "follower_count": 8700},
+    "board": {"name": "Sport photography"},
+    "dominant_color": "#3d2b1f",
+    "link": null
+  }
+]

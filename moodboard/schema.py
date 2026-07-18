@@ -21,7 +21,8 @@ HOOK_TAXONOMY = [
     "controversy",
 ]
 
-PLATFORMS = ["youtube", "instagram", "tiktok", "meta_ads", "awards"]
+# pinterest added 2026-07-18 (user-approved spec amendment — see PROGRESS.md)
+PLATFORMS = ["youtube", "instagram", "tiktok", "meta_ads", "awards", "pinterest"]
 
 
 class Metrics(BaseModel):
@@ -30,11 +31,12 @@ class Metrics(BaseModel):
     comments: int | None = None
     shares: int | None = None
     followers: int | None = None
+    saves: int | None = None  # Pinterest's engagement signal (spec amendment)
 
 
 class Reference(BaseModel):
     id: str  # sha1 of canonical url
-    platform: Literal["youtube", "instagram", "tiktok", "meta_ads", "awards"]
+    platform: Literal["youtube", "instagram", "tiktok", "meta_ads", "awards", "pinterest"]
     url: str
     title: str | None = None
     creator: str | None = None
@@ -72,6 +74,8 @@ class QueryPlan(BaseModel):
     tiktok_keywords: list[str] = Field(min_length=3, max_length=6)
     meta_ads_searches: list[str] = Field(min_length=3)  # competitor names + 2-3 category terms
     awards_search_phrases: list[str] = Field(min_length=3, max_length=5)
+    # optional so pre-amendment plans still validate; expansion prompt asks for 3-6
+    pinterest_search_queries: list[str] = Field(default_factory=list, max_length=6)
 
     @field_validator("instagram_hashtags")
     @classmethod
@@ -83,6 +87,7 @@ class QueryPlan(BaseModel):
         "tiktok_keywords",
         "meta_ads_searches",
         "awards_search_phrases",
+        "pinterest_search_queries",
     )
     @classmethod
     def strip_and_drop_empty(cls, value: list[str]) -> list[str]:

@@ -112,7 +112,8 @@ def _gemini_payload(
 
 
 def _gemini_retryable(exc: BaseException) -> bool:
-    if isinstance(exc, httpx.TimeoutException):
+    # TransportError covers timeouts AND connection resets/drops — all transient.
+    if isinstance(exc, httpx.TransportError):
         return True
     if isinstance(exc, httpx.HTTPStatusError):
         status = exc.response.status_code

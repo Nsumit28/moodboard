@@ -110,6 +110,7 @@ SOURCE_CAPS = {
     "tiktok": 50,
     "meta_ads": 30,
     "awards": 12,
+    "pinterest": 25,  # user-approved addition 2026-07-18
 }
 YOUTUBE_MAX_SEARCH_CALLS = 5  # search costs 100 quota units; daily cap is 10,000
 APIFY_COST_CEILING_USD = 2.00  # abort above this projection unless --force
@@ -127,6 +128,10 @@ APIFY_ACTORS: dict[str, str] = {
     "tiktok": "clockworks/tiktok-scraper",
     # most-used public Ad Library scraper; 34k users, 99.8% success
     "meta_ads": "curious_coder/facebook-ads-library-scraper",
+    # 99.5% success, richest pin metadata; verified in store 2026-07-18.
+    # CAUTION: its `limit` input is PER SEARCH QUERY (default 50000!) — the
+    # adapter must always divide the total budget across queries.
+    "pinterest": "fatihtahta/pinterest-scraper-search",
 }
 # FREE-tier store prices per dataset item (USD), used for the cost projection
 # guard. Re-check in the store if a run's actual charge diverges.
@@ -134,11 +139,13 @@ APIFY_PRICES_USD = {
     "instagram": 0.0026,
     "tiktok": 0.0037,
     "meta_ads": 0.00075,
+    "pinterest": 0.00399,
 }
 APIFY_START_FEES_USD = {
     "instagram": 0.0,
     "tiktok": 0.001,
     "meta_ads": 0.0,
+    "pinterest": 0.0,
 }
 META_ADS_COUNTRY = "IN"  # brief audience is Indian metros; Ad Library search is per-country
 
