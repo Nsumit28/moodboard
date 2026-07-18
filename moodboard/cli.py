@@ -79,8 +79,34 @@ def cmd_fetch(args: argparse.Namespace) -> int:
 
 
 def cmd_run(args: argparse.Namespace) -> int:
-    print("run is not built yet (phase 8)")
-    return 2
+    import json
+
+    from moodboard.pipeline import run_pipeline
+
+    if config.llm_provider() is None:
+        print("no LLM key found — set ANTHROPIC_API_KEY or GEMINI_API_KEY in .env")
+        return 1
+    try:
+        report = run_pipeline(
+            args.brief, dry_run=args.dry_run, from_cache=args.from_cache, force=args.force
+        )
+    except FileNotFoundError as exc:
+        print(f"run failed: {exc}")
+        return 1
+
+    print("\n=== run report ===")
+    print(json.dumps(report, indent=2))
+    kept, wanted = report["kept_total"], report["references_wanted"]
+    platforms = report["platforms_on_board"]
+    ok = kept >= wanted and len(platforms) >= 3 and report["annotated_pct"] == 100.0
+    print(
+        f"\nkept {kept}/{wanted} across {len(platforms)} platforms "
+        f"({', '.join(platforms)}); {report['annotated_pct']}% annotated; "
+        f"wall {report['wall_time_sec']}s"
+    )
+    if report.get("shortfall"):
+        print(f"shortfall explained: {report['shortfall']['per_source_reasons']}")
+    return 0 if ok or report.get("shortfall") else 1
 
 
 def build_parser() -> argparse.ArgumentParser:
