@@ -10,6 +10,7 @@ dependencies = [
     "anthropic",
     "tenacity",
     "python-dotenv",
+    "instaloader>=4.14",  # free Instagram source (replaced the paid Apify hashtag actor)
 ]
 
 [project.scripts]

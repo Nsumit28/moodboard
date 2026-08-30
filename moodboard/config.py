@@ -41,6 +41,12 @@ ENV_KEYS: list[tuple[str, bool, str]] = [
         "apify.com console -> Settings -> API & Integrations -> Personal API token (pay per use)",
     ),
     (
+        "IG_SESSION_USER",
+        False,
+        "optional — a burner Instagram username with a cached Instaloader session "
+        "(`instaloader --login <user>`), for reliable hashtag reads (walled anonymously in 2026)",
+    ),
+    (
         "NOTION_TOKEN",
         True,
         "notion.so/my-integrations -> New integration (internal) -> copy the secret",
@@ -119,11 +125,12 @@ APIFY_POLL_CEILING_SECONDS = 300
 HTTP_TIMEOUT_SECONDS = 30.0
 
 # --- Apify actors -----------------------------------------------------------
-# Actor IDs are pinned here (never hardcoded in adapters). All three verified
-# in the Apify store on 2026-07-18 (usage, success rate, FREE-tier pricing).
+# Actor IDs are pinned here (never hardcoded in adapters). Verified in the Apify
+# store on 2026-07-18 (usage, success rate, FREE-tier pricing). Instagram moved
+# OFF Apify to the free Instaloader adapter (see adapters/instagram.py); TikTok,
+# Meta Ads, and Pinterest stay on Apify under the APIFY_COST_CEILING_USD guard —
+# no reliable free path for those discovery-style scrapes in 2026.
 APIFY_ACTORS: dict[str, str] = {
-    # official Apify actor; 71k users, 99% success
-    "instagram": "apify/instagram-hashtag-scraper",
     # clockworks is still the dominant TikTok scraper; 220k users, 92% success
     "tiktok": "clockworks/tiktok-scraper",
     # most-used public Ad Library scraper; 34k users, 99.8% success
@@ -136,13 +143,11 @@ APIFY_ACTORS: dict[str, str] = {
 # FREE-tier store prices per dataset item (USD), used for the cost projection
 # guard. Re-check in the store if a run's actual charge diverges.
 APIFY_PRICES_USD = {
-    "instagram": 0.0026,
     "tiktok": 0.0037,
     "meta_ads": 0.00075,
     "pinterest": 0.00399,
 }
 APIFY_START_FEES_USD = {
-    "instagram": 0.0,
     "tiktok": 0.001,
     "meta_ads": 0.0,
     "pinterest": 0.0,

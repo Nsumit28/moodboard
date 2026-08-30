@@ -1,8 +1,10 @@
 """Phase 2 live smokes.
 
 - YouTube + awards run whenever their (free) credentials exist.
-- Apify smokes are PAID: they additionally require RUN_PAID_SMOKES=1, so they
-  only run after the STOP POINT 2 cost confirmation:
+- Instagram is free (Instaloader) but walled anonymously, so its smoke runs only
+  when IG_SESSION_USER points at a burner with a cached `instaloader --login` session.
+- TikTok / Meta Ads / Pinterest smokes are PAID: they additionally require
+  RUN_PAID_SMOKES=1, so they only run after the STOP POINT 2 cost confirmation:
       RUN_PAID_SMOKES=1 uv run pytest tests/test_adapters_live.py -q
 """
 
@@ -70,7 +72,10 @@ needs_paid = pytest.mark.skipif(
 )
 
 
-@needs_paid
+@pytest.mark.skipif(
+    not os.environ.get("IG_SESSION_USER"),
+    reason="Instagram (free via Instaloader) needs IG_SESSION_USER with a cached session",
+)
 def test_instagram_live_smoke(run_dir):
     items = InstagramAdapter(run_dir).fetch(make_plan(), 10)
     assert items, "no instagram items"

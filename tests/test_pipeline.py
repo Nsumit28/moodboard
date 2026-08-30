@@ -106,8 +106,9 @@ def test_run_pipeline_produces_complete_report(mock_pipeline, monkeypatch, tmp_p
 
 
 def test_degradation_missing_apify_completes_with_youtube_and_awards(monkeypatch, tmp_path):
-    """Mandatory degradation test: no APIFY_TOKEN -> Apify sources skipped,
-    run still completes on YouTube + awards, report lists the skips."""
+    """Mandatory degradation test: no APIFY_TOKEN -> the Apify sources (tiktok,
+    meta_ads, pinterest) skip, but the run still completes on the free sources
+    (youtube, awards, instagram); report lists the skips."""
     monkeypatch.setattr(pipeline.config, "RUNS_DIR", tmp_path)
     monkeypatch.delenv("APIFY_TOKEN", raising=False)
     monkeypatch.setenv("GEMINI_API_KEY", "k")
@@ -118,7 +119,8 @@ def test_degradation_missing_apify_completes_with_youtube_and_awards(monkeypatch
     monkeypatch.setattr(pipeline, "expand", lambda brief, run_dir: plan)
 
     # real adapters run: youtube (mock http -> items), awards (mock llm),
-    # apify sources degrade on the missing token.
+    # instagram (free — stubbed to avoid a live Instaloader call), apify sources
+    # degrade on the missing token.
     from moodboard.adapters import youtube as yt_mod
     monkeypatch.setattr(yt_mod, "http_get_json", lambda url, **k: (
         load("youtube_search.json") if url == yt_mod.SEARCH_URL else load("youtube_videos.json")
@@ -128,6 +130,14 @@ def test_degradation_missing_apify_completes_with_youtube_and_awards(monkeypatch
     from moodboard.adapters.awards import AwardsAdapter
     monkeypatch.setattr(AwardsAdapter, "_fetch", lambda self, plan, limit: [
         {"url": "https://youtube.com/watch?v=x", "title": "Famous Ad", "brand": "Nike", "videoId": "x"}
+    ])
+
+    from moodboard.adapters.instagram import InstagramAdapter
+    monkeypatch.setattr(InstagramAdapter, "_fetch", lambda self, plan, limit: [
+        {"url": "https://www.instagram.com/p/abc/", "shortCode": "abc",
+         "ownerUsername": "brand", "timestamp": "2026-07-01T12:00:00+00:00",
+         "caption": "c", "likesCount": 10, "commentsCount": 2,
+         "videoPlayCount": 100, "displayUrl": "https://img.test/a.jpg"}
     ])
     # stub downstream llm-bound phases
     monkeypatch.setattr(pipeline, "rank", lambda b, refs, rd: [
@@ -142,11 +152,14 @@ def test_degradation_missing_apify_completes_with_youtube_and_awards(monkeypatch
 
     report = pipeline.run_pipeline(str(REPO_ROOT / "briefs" / "shoes.yaml"), dry_run=True)
 
-    for source in ("instagram", "tiktok", "meta_ads"):
+    for source in ("tiktok", "meta_ads", "pinterest"):
         assert source in report["degraded"], f"{source} should be degraded"
         assert report["degraded"][source]["status"] == "missing_credential"
-    # board still built from youtube + awards
+    # instagram is free now (Instaloader) — losing Apify must NOT degrade it
+    assert "instagram" not in report["degraded"]
+    # board still built from the free sources
     assert report["per_source"]["youtube"]["fetched"] > 0
+    assert report["per_source"]["instagram"]["fetched"] > 0
     assert report["kept_total"] > 0
 
 
