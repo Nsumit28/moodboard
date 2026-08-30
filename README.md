@@ -1,6 +1,4 @@
-# A tool that builds your creative moodboard for you — from a one-page brief
-
-Built by Sumit Negi.
+# A tool that builds your creative moodboard for you, from a one page brief
 
 You write a short brief describing the campaign you are about to make. It goes and finds real creative work that has already been made for that kind of campaign — from YouTube, Instagram, TikTok, the Meta Ad Library, and award archives — ranks it, writes a note on each one explaining why it is there, and puts the whole thing into a Notion gallery you can send to a client or a creative team.
 
